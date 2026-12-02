@@ -68,14 +68,12 @@ TEST(WerdTest, incorrect_guess_increments) {
 
 TEST(WerdTest, correct_guess_distance) {
 	Werd game("Test");
-	game.guess("Test");
-	int actual = game.distance();
+	int actual = game.distance("Test");
 	ASSERT_EQ(0, actual);
 }
 
 TEST(WerdTest, incorrect_guess_distance) {
 	Werd game("Test");
-	game.guess("Test1");
-	int actual = game.distance();
-	ASSERT_EQ(1, actual);
+	int actual = game.distance("Test1");
+	ASSERT_EQ(4, actual);
 }
