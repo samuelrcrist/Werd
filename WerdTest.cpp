@@ -36,12 +36,12 @@ TEST(WerdTest, guess_case_mismatch) {
 }
 
 TEST(WerdTest, special_characters_in_both) {
-	Werd game("Test!")
+	Werd game("Test!");
 	ASSERT_TRUE(game.guess("Test!"));
 }
 
 TEST(WerdTest, special_characters_incorrect_guess) {
-	Werd game("Test!")
+	Werd game("Test!");
 	ASSERT_FALSE(game.guess("Test?"));
 }
 
