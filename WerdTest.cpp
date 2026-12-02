@@ -19,3 +19,48 @@ TEST(WerdTest, smoke_test) {
   Werd game("Secret");
   ASSERT_EQ( true, game.guess("Secret") );
 }
+
+TEST(WerdTest, exact_match) {
+	Werd game("Test");
+	ASSERT_TRUE(game.guess("Test"));
+}
+
+TEST(WerdTest, incorrect_match) {
+	Werd game("Test");
+	ASSERT_FALSE(game.guess("False"));
+}
+
+
+TEST(WerdTest, no_guesses) {
+	Werd game("Test");
+	int actual = game.guesses();
+	ASSERT_EQ(0, actual);
+}
+
+Test(WerdTest, correct_guess_increments) {
+	Werd game("Test");
+	game.guess("Test");
+	int actual = game.guesses();
+	ASSERT_EQ(1, actual);
+}
+
+Test(WerdTest, incorrect_guess_increments) {
+	Werd game("Test");
+	game.guess("fail");
+	int actual = game.guesses();
+	ASSERT_EQ(1, actual);
+}
+
+Test(WerdTest, correct_guess_distance) {
+	Werd game("Test");
+	game.guess("Test");
+	int actual = game.distance();
+	ASSERT_EQ(0, actual);
+}
+
+Test(WerdTest, incorrect_guess_distance) {
+	Werd game("Test");
+	game.guess("Test1");
+	int actual = game.distance();
+	ASSERT_EQ(1, actual);
+}
