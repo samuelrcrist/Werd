@@ -30,6 +30,21 @@ TEST(WerdTest, incorrect_match) {
 	ASSERT_FALSE(game.guess("False"));
 }
 
+TEST(WerdTest, guess_case_mismatch) {
+	Werd game("Test");
+	ASSERT_FALSE(game.guess("test"));
+}
+
+TEST(WerdTest, special_characters_in_both) {
+	Werd game("Test!")
+	ASSERT_TRUE(game.guess("Test!"));
+}
+
+TEST(WerdTest, special_characters_incorrect_guess) {
+	Werd game("Test!")
+	ASSERT_FALSE(game.guess("Test?"));
+}
+
 TEST(WerdTest, empty_guess) {
 	Werd game("Test");
 	ASSERT_FALSE(game.guess(""));
@@ -75,5 +90,17 @@ TEST(WerdTest, correct_guess_distance) {
 TEST(WerdTest, incorrect_guess_distance) {
 	Werd game("Test");
 	int actual = game.distance("Test1");
+	ASSERT_EQ(4, actual);
+}
+
+TEST(WerdTest, empty_guess_distance) { 
+	Werd game("Test");
+	int actual = game.distance("");
+	ASSERT_EQ(4, actual);
+}
+
+TEST(WerdTest, guess_one_shorter) {
+	Werd game("Test");
+	int actual = game.distance("not");
 	ASSERT_EQ(4, actual);
 }
