@@ -30,6 +30,21 @@ TEST(WerdTest, incorrect_match) {
 	ASSERT_FALSE(game.guess("False"));
 }
 
+TEST(WerdTest, empty_guess) {
+	Werd game("Test");
+	ASSERT_FALSE(game.guess(""));
+}
+
+TEST(WerdTest, empty_word_empty_guess) {
+	Werd game("");
+	ASSERT_TRUE(game.guess(""));
+}
+
+TEST(WerdTest, empty_word_non_empty_guess) {
+	Werd game("");
+	ASSERT_FALSE(game.guess("Test"));
+}
+
 
 TEST(WerdTest, no_guesses) {
 	Werd game("Test");
@@ -37,28 +52,28 @@ TEST(WerdTest, no_guesses) {
 	ASSERT_EQ(0, actual);
 }
 
-Test(WerdTest, correct_guess_increments) {
+TEST(WerdTest, correct_guess_increments) {
 	Werd game("Test");
 	game.guess("Test");
 	int actual = game.guesses();
 	ASSERT_EQ(1, actual);
 }
 
-Test(WerdTest, incorrect_guess_increments) {
+TEST(WerdTest, incorrect_guess_increments) {
 	Werd game("Test");
 	game.guess("fail");
 	int actual = game.guesses();
 	ASSERT_EQ(1, actual);
 }
 
-Test(WerdTest, correct_guess_distance) {
+TEST(WerdTest, correct_guess_distance) {
 	Werd game("Test");
 	game.guess("Test");
 	int actual = game.distance();
 	ASSERT_EQ(0, actual);
 }
 
-Test(WerdTest, incorrect_guess_distance) {
+TEST(WerdTest, incorrect_guess_distance) {
 	Werd game("Test");
 	game.guess("Test1");
 	int actual = game.distance();
